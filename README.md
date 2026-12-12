@@ -1,6 +1,15 @@
 # dsh-writing-desk
 
-DeepSeek Harness 的本地写作工作台插件。
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![DSH](https://img.shields.io/badge/dsh-%5E0.2.3--alpha.2-4b5563.svg)](#安装)
+[![Node](https://img.shields.io/badge/node-%3E%3D20-339933.svg)](package.json)
+
+DeepSeek Harness 的本地写作工作台插件。以「作品集合」为单位管理长篇小说：
+章节与章纲、角色/设定/伏笔、语气档案，并在此基础上提供 AI 续写与审核。
+
+所有稿件以**普通文件夹 + Markdown** 存在你自己的磁盘上，可直接备份、同步或换编辑器打开。
+
+## 能做什么
 
 - 侧栏「写作台」入口 + 主面板 SPA（iframe）
 - 按作品集合保存到本地文件夹；JSON 元数据 + Markdown 正文
@@ -16,7 +25,34 @@ DeepSeek Harness 的本地写作工作台插件。
 - 伏笔状态区分待埋/未回收/已回收，关联埋设/回收章节；可从正文反向提取章纲，结果直接写入并保存到本章章纲
 - 正文保存时自动删除空行（一段一行），复制或导出到发布后台不会多出空行
 
+## 截图
+
+| 概况 | 工作流 |
+| --- | --- |
+| ![概况](docs/screenshots/overview.png) | ![工作流](docs/screenshots/workflow.png) |
+
+| 我的作品 | 语气档案 |
+| --- | --- |
+| ![我的作品](docs/screenshots/works.png) | ![语气档案](docs/screenshots/voices.png) |
+
 详细功能、数据布局与限制见 [docs/DETAIL.md](docs/DETAIL.md)。
+
+## 安装
+
+**方式一（推荐）**：DSH → 设置 → 插件 → 添加本地目录，选择本仓库目录。
+
+**方式二**：命令行
+
+```bash
+git clone https://github.com/L-Y-Zhing-01/dsh-writing-desk.git
+cd dsh-writing-desk
+pnpm install && pnpm build
+dsh plugin --profile desktop add .
+```
+
+装好后左栏会出现「写作台」图标。首次使用请先在「概况」页选择写作库文件夹。
+
+> Host 半边（`lib/`）改动需要重启 DSH；只改浏览器半边刷新页面即可。
 
 ## 开发
 
