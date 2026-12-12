@@ -1,0 +1,19 @@
+node_modules
+.pnpm-store
+**/node_modules
+
+# 恢复与校验用的临时脚本，不参与打包
+.recovered
+_tools
+
+# 构建与缓存
+**/.vite
+**/.vite-temp
+**/.cache
+**/coverage
+*.tsbuildinfo
+
+# 编辑器 / 系统杂项
+.DS_Store
+Thumbs.db
+desktop.ini

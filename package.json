@@ -1,0 +1,65 @@
+{
+  "name": "dsh-writing-desk",
+  "version": "0.5.9",
+  "private": true,
+  "description": "写作台：以作品集合为单位的本地写作工作台（DSH 插件）",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib",
+    "client.js",
+    "web",
+    "locale",
+    "icon.svg",
+    "cordis.patch.yml",
+    "docs",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/m0.test.mjs tests/data.test.mjs tests/m3.test.mjs tests/skills.test.mjs tests/polish.test.mjs tests/files.test.mjs tests/body.test.mjs tests/prompts-cover.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "dev:web": "vite",
+    "serve": "node scripts/serve.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": "^0.2.3-alpha.2"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@tiptap/core": "2.27.3",
+    "@tiptap/pm": "2.27.3",
+    "@tiptap/react": "2.27.3",
+    "@tiptap/starter-kit": "2.27.3",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "optionalDependencies": {
+    "mammoth": "^1.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "4.7.0",
+    "typescript": "5.9.3",
+    "vite": "6.4.6"
+  }
+}
