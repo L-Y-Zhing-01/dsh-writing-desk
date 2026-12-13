@@ -2,6 +2,28 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循语义化版本。
 
+## [0.6.0] - 2026-12-13
+
+对齐 DSH `0.3.0-rc.1`。此前的 `0.5.9` 声明 `engines.dsh: ^0.2.3-alpha.2`，
+在 0.3 上被判定为不兼容并禁用，插件不会加载。
+
+### 兼容性
+
+- `engines.dsh` 改为 `^0.3.0-rc.1`，这是本次唯一的加载阻塞点。
+- 按 `docs/upgrade-guide`（v0.2.3-alpha.2 起）逐项核对本插件用到的接口：
+  Host 面的 `webServer.register`、`tools.register`、`agentDefaultModel.currentSelection`、
+  `llm.stream` / `listProviders` / `listModels`、`directoryPicker.capability`、`web.fetch`
+  均未变更；Client 面的 `slots.register` / `inject`、`theme.getTheme` /
+  `theme/change`、`locale.getSnapshot` / `locale/change` 亦未变更，无需迁移。
+- `directory-picker-composition`、`tool-registry-roots`、`session-*`、`exec-host-rename`
+  等指南涉及的是各包与组合层接口，本插件未使用，跳过。
+- React 仍为 18：SPA 在 iframe 内自带 React，不经过 DSH 的浏览器模块表，
+  不受 `react-19-client-runtime` 影响。
+
+### 说明
+
+- 语义化版本下，`0.6.0` 表示支持范围收窄（不再支持 0.2.x），功能不变。
+
 ## [0.5.9] - 2026-12-12
 
 首个开源版本。
@@ -37,4 +59,5 @@
 - 模型不可用时：章纲检查退回本地规则，语气提取退回本地统计版，续写明确报错而不生成假文本。
 - `mammoth` 为可选依赖，缺失时只影响 `.docx` 导入并给出提示，其余功能正常。
 
+[0.6.0]: https://github.com/L-Y-Zhing-01/dsh-writing-desk/releases/tag/v0.6.0
 [0.5.9]: https://github.com/L-Y-Zhing-01/dsh-writing-desk/releases/tag/v0.5.9

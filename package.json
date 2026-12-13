@@ -1,6 +1,6 @@
 {
   "name": "dsh-writing-desk",
-  "version": "0.5.9",
+  "version": "0.6.0",
   "private": true,
   "description": "写作台：以作品集合为单位的本地写作工作台（DSH 插件）",
   "type": "module",
@@ -40,7 +40,7 @@
   },
   "engines": {
     "node": ">=20",
-    "dsh": "^0.2.3-alpha.2"
+    "dsh": "^0.3.0-rc.1"
   },
   "license": "MIT",
   "dependencies": {

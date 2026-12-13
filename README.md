@@ -1,7 +1,7 @@
 # dsh-writing-desk
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![DSH](https://img.shields.io/badge/dsh-%5E0.2.3--alpha.2-4b5563.svg)](#安装)
+[![DSH](https://img.shields.io/badge/dsh-%5E0.3.0--rc.1-4b5563.svg)](#安装)
 [![Node](https://img.shields.io/badge/node-%3E%3D20-339933.svg)](package.json)
 
 DeepSeek Harness 的本地写作工作台插件。以「作品集合」为单位管理长篇小说：
@@ -91,7 +91,7 @@ Host 改动需要重启 DSH；浏览器半边改动刷新页面即可。
 - **写作库**由用户自己选，默认 `~/Documents/写作台`，app 内可改；不写死在代码里。
 - **插件数据**放在 `$DSH_HOME/plugin-data/writing-desk/`，`DSH_HOME` 缺省回落到 `~/.dsh`。
 - **模型/供应商**一律从 DSH 的 `agentDefaultModel` 与 `llm.listProviders()` 读取，没有硬编码的 provider、model 或 base URL。
-- **`engines.dsh`** 用当前运行版本作下界（`^0.2.3-alpha.2`），换 DSH 版本时按需调整。
+- **`engines.dsh`** 用当前运行版本作下界（`^0.3.0-rc.1`），换 DSH 版本时按需调整。
 - **DOCX 解析**（`mammoth`）是可选依赖：没装时只影响 `.docx` 上传，其它功能照常，并给出明确提示。
 
 ## 重建说明
